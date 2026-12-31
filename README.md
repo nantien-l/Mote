@@ -4,15 +4,15 @@ A small native macOS menu bar monitor for CPU, memory, GPU and network activity.
 
 Mote keeps the overview in your menu bar. Click it for live readings and 60-second histories, then click a reading to see which apps and processes are using it. Built with SwiftUI, AppKit, Metal and IOKit, with no third-party runtime dependencies.
 
-<img src="docs/images/dashboard-light.png" width="340" alt="Mote dashboard in light mode" /> <img src="docs/images/dashboard-dark.png" width="340" alt="Mote dashboard in dark mode" />
+<img src="docs/images/dashboard-light.png" width="400" alt="Mote dashboard in light mode" /> <img src="docs/images/dashboard-dark.png" width="400" alt="Mote dashboard in dark mode" />
 
-These previews render the actual dashboard with local Apple M5 Pro readings shortly after startup; they are not simulated performance benchmarks.
+These are captures of the actual panel on macOS 27, over a plain backdrop, with live readings from an Apple M5 Pro; they are not performance benchmarks.
 
 ## Preview status
 
 Mote is an open-source preview for macOS 14 or later. The source is ready to build and run locally; hosted binaries are unsigned preview artifacts until a Developer ID signing and notarization setup is configured. GPU statistics are hardware/driver dependent.
 
-The project is licensed under the [MIT License](LICENSE). The icon is an original, code-drawn geometric design and is included in the same license unless a future release states otherwise.
+The project is licensed under the [MIT License](LICENSE). The icon is an original design, with shapes drawn in code and finished in Icon Composer, and is included in the same license unless a future release states otherwise.
 
 ## Install a preview
 
@@ -87,7 +87,7 @@ GPU headlines retain their last valid value for two failed samples; the third fa
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for tests and [RELEASE_CHECKLIST.md](RELEASE_CHECKLIST.md) for outstanding release checks. GitHub CI builds the app, runs the core tests and creates a preview artifact using the [macOS runner images](https://github.com/actions/runner-images).
 
-Private FRIDAY state is excluded from the source-export script. Ignore rules alone do not remove already tracked files or existing Git history: review the public source export before creating the public repository.
+Private FRIDAY state is excluded from the source-export script. Ignore rules alone do not remove already tracked files or existing Git history, so review an export before sharing it.
 
 The source is licensed under MIT. Public binary distribution still requires reviewing the generated archive, signing it with Developer ID, notarizing it with Apple, and publishing checksums with the release.
 

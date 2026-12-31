@@ -21,9 +21,19 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
         button.frame.size = NSSize(width: 101, height: 22)
         button.target = self
         button.action = #selector(togglePopover(_:))
-        button.addSubview(PassthroughHostingView(rootView: MenuBarStatusView(monitor: monitor)))
-        button.subviews.last?.frame = button.bounds
-        button.subviews.last?.autoresizingMask = [.width, .height]
+        let label = PassthroughView(frame: button.bounds)
+        label.autoresizingMask = [.width, .height]
+        button.addSubview(label)
+        let content = NSHostingView(rootView: MenuBarStatusView(monitor: monitor))
+        content.translatesAutoresizingMaskIntoConstraints = false
+        label.addSubview(content)
+        // The status bar sizes the button from its contents, so the label's size has to reach it.
+        NSLayoutConstraint.activate([
+            content.leadingAnchor.constraint(equalTo: label.leadingAnchor),
+            content.trailingAnchor.constraint(equalTo: label.trailingAnchor),
+            content.topAnchor.constraint(equalTo: label.topAnchor),
+            content.bottomAnchor.constraint(equalTo: label.bottomAnchor),
+        ])
 
         popover.behavior = .transient
         popover.delegate = self
@@ -72,6 +82,8 @@ final class StatusItemController: NSObject, NSPopoverDelegate {
 }
 
 /// Keeps the whole visual label inside the NSStatusBarButton's click target.
-private final class PassthroughHostingView<Content: View>: NSHostingView<Content> {
+/// A plain container, because Swift 6.3 (Xcode 26.6) crashes when it optimizes
+/// the deinit of a generic NSHostingView subclass.
+private final class PassthroughView: NSView {
     override func hitTest(_ point: NSPoint) -> NSView? { nil }
 }

@@ -107,6 +107,7 @@ struct DashboardContent: View {
         HStack(spacing: 8) {
             Image(nsImage: NSApp.applicationIconImage)
                 .resizable()
+                .interpolation(.high)
                 .frame(width: 22, height: 22)
                 .accessibilityHidden(true)
             Text("Mote")
