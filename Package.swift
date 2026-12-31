@@ -7,7 +7,7 @@ let package = Package(
     products: [.library(name: "MoteCore", targets: ["MoteCore"])],
     targets: [
         .target(name: "MoteCore", path: "Mote",
-                exclude: ["ActivityDashboardView.swift", "MenuBarStatusView.swift", "MyApp.swift",
+                exclude: ["B-Gauge.icon", "ActivityDashboardView.swift", "MenuBarStatusView.swift", "MyApp.swift",
                           "StatusItemController.swift", "SystemMonitor.swift", "LoginItem.swift", "ProcessActivity.swift", "MenuBarApp", "Assets.xcassets"],
                 sources: ["GPUMonitor.swift", "NetworkMonitor.swift", "ProcessUsage.swift", "ProcessSampler.swift"]),
         .testTarget(name: "MoteCoreTests", dependencies: ["MoteCore"], path: "Tests")

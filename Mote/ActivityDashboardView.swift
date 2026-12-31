@@ -105,8 +105,9 @@ struct DashboardContent: View {
 
     private var header: some View {
         HStack(spacing: 8) {
-            ReactorMark()
-                .frame(width: 18, height: 18)
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .frame(width: 22, height: 22)
                 .accessibilityHidden(true)
             Text("Mote")
                 .font(.system(size: 16, weight: .semibold))
@@ -441,25 +442,6 @@ private enum AppIcons {
 }
 
 // MARK: - Drawing
-
-private struct ReactorMark: View {
-    var body: some View {
-        Canvas { context, size in
-            let bounds = CGRect(origin: .zero, size: size).insetBy(dx: 1, dy: 1)
-            context.stroke(Path(ellipseIn: bounds), with: .color(Theme.accent), lineWidth: 1.2)
-            context.stroke(Path(ellipseIn: bounds.insetBy(dx: 2.6, dy: 2.6)), with: .color(Theme.accent.opacity(0.5)),
-                           style: StrokeStyle(lineWidth: 0.8, dash: [1.6, 1.4]))
-            var triangle = Path()
-            for step in 0..<3 {
-                let angle = CGFloat.pi / 2 + CGFloat(step) * 2 * .pi / 3
-                let point = CGPoint(x: bounds.midX + 3.4 * cos(angle), y: bounds.midY + 3.4 * sin(angle))
-                if step == 0 { triangle.move(to: point) } else { triangle.addLine(to: point) }
-            }
-            triangle.closeSubpath()
-            context.stroke(triangle, with: .color(Theme.accent), style: StrokeStyle(lineWidth: 1, lineJoin: .round))
-        }
-    }
-}
 
 /// The last 60 samples on a fixed scale, above a ruler with one tick per second.
 private struct InstrumentChart: View {
