@@ -1,0 +1,26 @@
+name: Build and test
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  macos:
+    runs-on: macos-26
+    steps:
+      - uses: actions/checkout@v4
+      - name: Toolchain
+        run: xcodebuild -version && swift --version
+      - name: Core tests
+        run: swift test
+      - name: Debug build
+        run: xcodebuild -project Mote.xcodeproj -scheme Mote -configuration Debug -destination 'generic/platform=macOS' CODE_SIGNING_ALLOWED=NO build
+      - name: Universal preview
+        run: bash scripts/package-preview.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Mote-preview
+          path: |
+            dist/*.zip
+            dist/*.sha256
+            dist/build.log

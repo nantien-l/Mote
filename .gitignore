@@ -1,0 +1,33 @@
+# Local runtime state and IDE preferences
+.friday/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+.build/
+build/
+dist/
+# Old scratch copies; application sources under Mote/ are included.
+/temp_merge/
+
+# Local tools, credentials and signing material
+.codex/
+.claude/
+.env
+.env.*
+!.env.example
+*.p12
+*.p8
+*.pem
+*.key
+*.mobileprovision
+*.provisionprofile
+*.log
+DerivedData/
+*.app/
+*.xcarchive/
+
+# Private project notes and local experiments
+/GPU_IMPLEMENTATION_BRIEF.md
+/PROJECT_REVIEW.md
+/MoteMenubarApp.swift
+/scripts/icon-directions/

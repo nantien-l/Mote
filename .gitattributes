@@ -1,0 +1,7 @@
+# Keep local records out of source archives. This does not sanitize Git history.
+.friday export-ignore
+**/xcuserdata export-ignore
+temp_merge export-ignore
+MoteMenubarApp.swift export-ignore
+GPU_IMPLEMENTATION_BRIEF.md export-ignore
+PROJECT_REVIEW.md export-ignore
